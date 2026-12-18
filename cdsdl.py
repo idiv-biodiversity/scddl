@@ -94,6 +94,10 @@ for year in range(start_year, end_year):
         else:
             print(f'--> downloading {target} ...')
 
+        if dataset == 'reanalysis-era5-single-levels':
+            year = [year]
+            month = [month]
+
         request = {
             'variable': [variable],
             'year': year,
