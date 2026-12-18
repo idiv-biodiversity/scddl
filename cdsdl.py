@@ -46,9 +46,15 @@ parser.add_argument(
     required=True,
 )
 
+parser.add_argument(
+    '--product-type',
+    help='product type, e.g.: reanalysis',
+)
+
 options = parser.parse_args()
 
 dataset = options.dataset
+product_type = options.product_type
 variable = options.variable
 
 output_directory = os.path.join(options.output_directory, variable)
@@ -118,5 +124,8 @@ for year in range(start_year, end_year):
             'data_format': 'netcdf',
             'download_format': 'unarchived'
         }
+
+        if product_type:
+            request['product_type'] = [product_type]
 
         client.retrieve(dataset, request, target)
